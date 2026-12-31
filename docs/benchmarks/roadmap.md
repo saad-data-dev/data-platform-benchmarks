@@ -9,6 +9,6 @@
 | Implemented | Full vs Incremental Loading | Compare transactional full refresh and incremental DML at three change rates with exact target-state validation. |
 | Implemented | Partitioning | Compare an unpartitioned heap and monthly ranges with matching indexes, verified SQL results and pruning evidence. |
 | Implemented | Indexing | Compare date B-tree, customer/date B-tree and date BRIN to a primary-key baseline for exact reads and writes. |
-| Planned | Superset Performance | Use synthetic dashboards, isolate rendering and query phases, and vary cache state and concurrency. |
+| Implemented | Superset Performance | Compare one dashboard with the chart cache disabled and warm, using exact result checks. Follow-up experiments can isolate rendering and SQL time, and vary concurrency. |
 
 A module graduates from Planned after correctness tests, a real smoke campaign, a reproducible report with explicit limits, and a technical case study with evidence. The [suite design](postgres-vs-clickhouse.md) shows the first module's experimental controls.

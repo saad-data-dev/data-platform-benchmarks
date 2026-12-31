@@ -20,6 +20,9 @@ dependencies = [
   "sqlalchemy==2.0.41",
 ]
 
+[project.optional-dependencies]
+superset = ["playwright==1.55.0"]
+
 [project.scripts]
 dpb = "data_platform_benchmarks.cli:main"
 

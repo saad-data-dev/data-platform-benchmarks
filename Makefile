@@ -5,7 +5,7 @@ DATA ?= datasets/ecommerce-v1-$(ROWS)-$(SEED)
 CAMPAIGN ?=
 DPB = $(UV) run dpb
 
-.PHONY: sync lint test integration doctor start status stop generate load quick files-quick pipelines-quick cache-start cache-stop redis-quick loading-quick partitioning-quick indexing-quick report charts
+.PHONY: sync lint test integration doctor start status stop generate load quick files-quick pipelines-quick cache-start cache-stop redis-quick loading-quick partitioning-quick indexing-quick superset-sync superset-quick report charts
 sync:
 	$(UV) sync --locked
 lint:
@@ -45,6 +45,11 @@ partitioning-quick:
 	$(DPB) benchmark --suite partitioning --data "$(DATA)" --profile quick
 indexing-quick:
 	$(DPB) benchmark --suite indexing --data "$(DATA)" --profile quick
+superset-sync:
+	$(UV) sync --locked --extra superset
+	UV_PROJECT_ENVIRONMENT="$(CURDIR)/.superset-venv" $(UV) sync --locked --project infrastructure/superset
+superset-quick:
+	$(UV) run --extra superset dpb benchmark --suite superset-performance --data "$(DATA)" --profile quick
 report:
 	$(DPB) report --campaign "$(CAMPAIGN)"
 charts:

@@ -2,7 +2,7 @@
 
 An independent benchmark suite by **Saad El Fatine** for evaluating data-platform choices under documented conditions. It tests how query shape, data volume, physical layout and resource limits influence ingestion, storage and analytical workloads.
 
-The seven implemented suites compare analytical databases, file formats, transformation engines, Redis caching, loading strategies, PostgreSQL partitioning and indexing over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
+The eight implemented suites compare analytical databases, file formats, transformation engines, Redis caching, loading strategies, PostgreSQL partitioning, indexing and Superset dashboards over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
 
 ## Architecture
 
@@ -66,6 +66,8 @@ The [PostgreSQL Partitioning suite](docs/benchmarks/partitioning.md) compares a 
 
 The [PostgreSQL Indexing suite](docs/benchmarks/indexing.md) compares B-tree and BRIN strategies across reads and committed writes. The [case study](docs/publications/indexing/README.md) includes 120 verified samples, plans and index costs.
 
+The [Superset Performance suite](docs/benchmarks/superset-performance.md) compares dashboard loading with the chart cache disabled and warm. The [case study](docs/publications/superset-performance/README.md) includes 40 validated visits and separate chart request timings.
+
 ## Methodology
 
 The volume refers to `order_items`. Quick covers 10,000–100,000 rows, Standard covers 1–10 million, and Stress supports up to 100 million. Stress requires an explicit opt-in and matching Docker resource allocations. Generation and loading of 10 million or more order items also need a capacity check and explicit opt-in. The repository ships no large datasets.
@@ -83,7 +85,7 @@ Both engines execute equivalent ordered result sets. The primary timing spans qu
 | Full vs Incremental Loading | Implemented | Transactional full refresh and delta application |
 | Partitioning | Implemented | Monthly PostgreSQL range pruning, latency and storage |
 | Indexing | Implemented | B-tree and BRIN read latency, build size and write cost |
-| Superset Performance | Planned | Dashboard queries, cache behavior and concurrency |
+| Superset Performance | Implemented | Dashboard and chart request latency with and without the chart cache |
 
 See the [roadmap](docs/benchmarks/roadmap.md) for proposed experimental design and completion gates.
 

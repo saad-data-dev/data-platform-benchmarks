@@ -21,3 +21,5 @@ The [Full vs Incremental Loading publication kit](full-vs-incremental/README.md)
 The [PostgreSQL Partitioning publication kit](partitioning/README.md) includes verified results, plans and charts.
 
 The [PostgreSQL Indexing publication kit](indexing/README.md) includes read and write results, query plans and construction costs.
+
+The [Superset Performance publication kit](superset-performance/README.md) includes dashboard and chart request timings, paired results and drafts.

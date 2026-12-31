@@ -12,3 +12,5 @@ results/*
 
 .uv-cache/
 .uv-python/
+
+.superset-venv/

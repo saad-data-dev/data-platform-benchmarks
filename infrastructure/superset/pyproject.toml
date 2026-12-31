@@ -1,0 +1,10 @@
+[project]
+name = "dpb-superset-runtime"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  "apache-superset==5.0.0",
+  "marshmallow==3.26.1",
+  "psycopg2-binary==2.9.10",
+  "redis==4.6.0",
+]
