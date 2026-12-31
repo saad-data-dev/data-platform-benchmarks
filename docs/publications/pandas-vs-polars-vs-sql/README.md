@@ -22,6 +22,4 @@ Polars recorded the lowest median in each workload in this campaign. It built a 
 ## Publication drafts
 
 - [Long-form article](article.md)
-- [LinkedIn English](linkedin-en.md)
-- [LinkedIn French](linkedin-fr.md)
 - [CTO and Data Engineering brief](executive-brief.md)

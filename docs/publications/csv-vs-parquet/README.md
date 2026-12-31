@@ -20,6 +20,4 @@ These timings reflect the warm-cache PyArrow path on one host and one dataset sh
 ## Publication drafts
 
 - [Long-form article](article.md)
-- [LinkedIn English](linkedin-en.md)
-- [LinkedIn French](linkedin-fr.md)
 - [CTO and Data Engineering brief](executive-brief.md)
