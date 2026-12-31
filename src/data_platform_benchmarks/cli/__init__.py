@@ -22,6 +22,10 @@ from data_platform_benchmarks.runners.file_formats import (
 )
 from data_platform_benchmarks.runners.loading import DESCRIPTION as LOADING_SCENARIOS
 from data_platform_benchmarks.runners.loading import loading_campaign
+from data_platform_benchmarks.runners.partitioning import (
+    DESCRIPTION as PARTITION_SCENARIOS,
+)
+from data_platform_benchmarks.runners.partitioning import partition_campaign
 from data_platform_benchmarks.runners.pipeline_scenarios import TRANSFORMATIONS
 from data_platform_benchmarks.runners.pipelines import pipeline_campaign
 from data_platform_benchmarks.runners.redis_cache import DESCRIPTION, redis_campaign
@@ -33,6 +37,7 @@ SUITES = (
     "pandas-vs-polars-vs-sql",
     "redis-caching",
     "full-vs-incremental",
+    "partitioning",
 )
 
 
@@ -347,6 +352,48 @@ def run_loading_benchmark(args, profile: dict) -> str:
     )
 
 
+def run_partition_benchmark(args, profile: dict) -> str:
+    if (
+        args.profile != "quick"
+        or args.engines
+        or args.layout != "reference"
+        or args.cache != "warm"
+        or args.formats
+        or args.row_group_size
+        or args.concurrency not in (None, 1)
+        or args.threads is not None
+        or args.container_sample_seconds is not None
+    ):
+        raise ValueError(
+            "Partitioning uses a single PostgreSQL client and the warm Quick profile"
+        )
+    rows = read_json(args.data / "manifest.json")["order_items"]
+    if not profile["min_rows"] <= rows <= profile["max_rows"]:
+        raise ValueError(
+            f"quick requires {profile['min_rows']} to {profile['max_rows']} order items"
+        )
+    warmups = profile["warmups"] if args.warmups is None else args.warmups
+    repetitions = args.repetitions or 12
+    if not 1 <= warmups <= 5 or repetitions > 30:
+        raise ValueError("Use 1–5 warm-ups and at most 30 repetitions")
+    return partition_campaign(
+        args.data,
+        {
+            "suite": args.suite,
+            "profile": args.profile,
+            "order": args.order,
+            "order_seed": args.order_seed,
+            "repetitions": repetitions,
+            "warmups": warmups,
+            "timeout": args.timeout or profile["timeout"],
+            "scenarios": selection(
+                args.scenarios or ",".join(PARTITION_SCENARIOS), PARTITION_SCENARIOS
+            ),
+            "runtime_note": args.runtime_note,
+        },
+    )
+
+
 def execute(args) -> int:
     match args.command:
         case "doctor":
@@ -407,6 +454,7 @@ def execute(args) -> int:
                 "pandas-vs-polars-vs-sql": run_pipeline_benchmark,
                 "redis-caching": run_cache_benchmark,
                 "full-vs-incremental": run_loading_benchmark,
+                "partitioning": run_partition_benchmark,
             }.get(args.suite)
             if runner is not None:
                 cid = runner(args, profile)
@@ -480,6 +528,10 @@ def execute(args) -> int:
             campaign_id = identifier(args.campaign)
             state = read_json(Path("results/raw") / campaign_id / "campaign.json")
             suite = state["settings"]["suite"]
+            if suite == "partitioning":
+                raise ValueError(
+                    "Run a new partitioning campaign to rebuild both layouts"
+                )
             if suite == "full-vs-incremental":
                 raise ValueError(
                     "Run a new loading campaign to rebuild identical starting states"
@@ -523,6 +575,7 @@ def execute(args) -> int:
                 "csv-vs-parquet": REGISTRY,
                 "redis-caching": DESCRIPTION,
                 "full-vs-incremental": LOADING_SCENARIOS,
+                "partitioning": PARTITION_SCENARIOS,
                 "pandas-vs-polars-vs-sql": {
                     name: task.description for name, task in TRANSFORMATIONS.items()
                 },
@@ -559,6 +612,12 @@ def execute(args) -> int:
                 from data_platform_benchmarks.reporting.loading import loading_report
 
                 print(loading_report(ids, output))
+            elif suites == {"partitioning"}:
+                from data_platform_benchmarks.reporting.partitioning import (
+                    partition_report,
+                )
+
+                print(partition_report(ids, output))
             else:
                 from data_platform_benchmarks.reporting.report import report
 

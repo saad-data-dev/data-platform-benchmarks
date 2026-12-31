@@ -2,7 +2,7 @@
 
 An independent benchmark suite by **Saad El Fatine** for evaluating data-platform choices under documented conditions. It tests how query shape, data volume, physical layout and resource limits influence ingestion, storage and analytical workloads.
 
-The five implemented suites compare analytical databases, file formats, transformation engines, Redis caching and loading strategies over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
+The six implemented suites compare analytical databases, file formats, transformation engines, Redis caching, loading strategies and PostgreSQL partitioning over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
 
 ## Architecture
 
@@ -62,6 +62,8 @@ The [Redis caching suite](docs/benchmarks/redis-caching.md) recorded a **72% hit
 
 The [Full vs Incremental Loading suite](docs/benchmarks/full-vs-incremental.md) compares three change rates, from 3% to 30%. The [case study](docs/publications/full-vs-incremental/README.md) includes all 48 validated measurements.
 
+The [PostgreSQL Partitioning suite](docs/benchmarks/partitioning.md) compares a single table with 24 monthly partitions and equivalent indexes. The [case study](docs/publications/partitioning/README.md) includes 96 exact result checks and actual execution plans.
+
 ## Methodology
 
 The volume refers to `order_items`. Quick covers 10,000–100,000 rows, Standard covers 1–10 million, and Stress supports up to 100 million. Stress requires an explicit opt-in and matching Docker resource allocations. Generation and loading of 10 million or more order items also need a capacity check and explicit opt-in. The repository ships no large datasets.
@@ -77,7 +79,7 @@ Both engines execute equivalent ordered result sets. The primary timing spans qu
 | Pandas vs Polars vs SQL | Implemented | Equivalent transformations and materialization |
 | Redis caching | Implemented | Paired cache-aside and direct reads, hit rate and latency |
 | Full vs Incremental Loading | Implemented | Transactional full refresh and delta application |
-| Partitioning | Planned | Pruning, maintenance and partition granularity |
+| Partitioning | Implemented | Monthly PostgreSQL range pruning, latency and storage |
 | Indexing | Planned | Read latency, build and write overhead |
 | Superset Performance | Planned | Dashboard queries, cache behavior and concurrency |
 
