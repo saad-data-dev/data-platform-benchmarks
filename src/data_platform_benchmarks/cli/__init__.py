@@ -22,7 +22,15 @@ from data_platform_benchmarks.runners.file_formats import (
 )
 from data_platform_benchmarks.runners.pipeline_scenarios import TRANSFORMATIONS
 from data_platform_benchmarks.runners.pipelines import pipeline_campaign
+from data_platform_benchmarks.runners.redis_cache import DESCRIPTION, redis_campaign
 from data_platform_benchmarks.runners.scenarios import SCENARIOS
+
+SUITES = (
+    "postgres-vs-clickhouse",
+    "csv-vs-parquet",
+    "pandas-vs-polars-vs-sql",
+    "redis-caching",
+)
 
 
 class JsonLog(logging.Formatter):
@@ -82,13 +90,17 @@ def parser() -> argparse.ArgumentParser:
     dataset_options(bench)
     bench.add_argument(
         "--suite",
-        choices=("postgres-vs-clickhouse", "csv-vs-parquet", "pandas-vs-polars-vs-sql"),
+        choices=SUITES,
         default="postgres-vs-clickhouse",
     )
     bench.add_argument(
         "--profile", choices=("quick", "standard", "stress"), default="quick"
     )
     bench.add_argument("--engines")
+    bench.add_argument(
+        "--requests", type=positive, help="Requests per mode per Redis trial"
+    )
+    bench.add_argument("--ttl", type=positive, help="Redis entry lifetime in seconds")
     bench.add_argument("--scenarios")
     bench.add_argument("--formats", help="Comma-separated CSV/Parquet variants")
     bench.add_argument(
@@ -120,7 +132,7 @@ def parser() -> argparse.ArgumentParser:
     scenarios = commands.add_parser("scenarios")
     scenarios.add_argument(
         "--suite",
-        choices=("postgres-vs-clickhouse", "csv-vs-parquet", "pandas-vs-polars-vs-sql"),
+        choices=SUITES,
         default="postgres-vs-clickhouse",
     )
     for name in ("report", "charts"):
@@ -233,6 +245,63 @@ def run_pipeline_benchmark(args, profile: dict) -> str:
     )
 
 
+def run_cache_benchmark(args, profile: dict) -> str:
+    if args.profile != "quick":
+        raise ValueError("Redis caching currently supports Quick")
+    if (
+        args.engines
+        or args.layout != "reference"
+        or args.cache != "warm"
+        or args.formats
+        or args.row_group_size
+        or args.concurrency not in (None, 1)
+        or args.threads is not None
+        or args.container_sample_seconds is not None
+    ):
+        raise ValueError(
+            "Redis Quick compares both modes using warm PostgreSQL and a fresh cache namespace"
+        )
+    rows = read_json(args.data / "manifest.json")["order_items"]
+    if not profile["min_rows"] <= rows <= profile["max_rows"]:
+        raise ValueError(
+            f"quick requires {profile['min_rows']} to {profile['max_rows']} order items"
+        )
+    warmups = profile["warmups"] if args.warmups is None else args.warmups
+    repetitions, requests, ttl = (
+        args.repetitions or 4,
+        args.requests or 200,
+        args.ttl or 300,
+    )
+    if (
+        not 1 <= warmups <= 10
+        or repetitions > 20
+        or not 10 <= requests <= 1000
+        or ttl > 3600
+    ):
+        raise ValueError(
+            "Use 1–10 warm-ups, at most 20 trials, 10–1000 requests, and a TTL up to 3600 seconds"
+        )
+    return redis_campaign(
+        args.data,
+        {
+            "suite": args.suite,
+            "profile": args.profile,
+            "cache": "fresh-namespace",
+            "warmups": warmups,
+            "repetitions": repetitions,
+            "requests": requests,
+            "ttl": ttl,
+            "order": args.order,
+            "order_seed": args.order_seed,
+            "timeout": args.timeout or profile["timeout"],
+            "scenarios": selection(
+                args.scenarios or ",".join(DESCRIPTION), DESCRIPTION
+            ),
+            "runtime_note": args.runtime_note,
+        },
+    )
+
+
 def execute(args) -> int:
     match args.command:
         case "doctor":
@@ -286,12 +355,15 @@ def execute(args) -> int:
         case "benchmark":
             with Path("configs/profiles.toml").open("rb") as handle:
                 profile = tomllib.load(handle)[args.profile]
-            if args.suite != "postgres-vs-clickhouse":
-                cid = (
-                    run_file_benchmark(args, profile)
-                    if args.suite == "csv-vs-parquet"
-                    else run_pipeline_benchmark(args, profile)
-                )
+            if args.suite != "redis-caching" and (args.requests or args.ttl):
+                raise ValueError("--requests and --ttl are specific to Redis caching")
+            runner = {
+                "csv-vs-parquet": run_file_benchmark,
+                "pandas-vs-polars-vs-sql": run_pipeline_benchmark,
+                "redis-caching": run_cache_benchmark,
+            }.get(args.suite)
+            if runner is not None:
+                cid = runner(args, profile)
                 print(cid)
                 return int(
                     read_json(Path("results/raw") / cid / "campaign.json")[
@@ -362,6 +434,10 @@ def execute(args) -> int:
             campaign_id = identifier(args.campaign)
             state = read_json(Path("results/raw") / campaign_id / "campaign.json")
             suite = state["settings"]["suite"]
+            if suite == "redis-caching":
+                raise ValueError(
+                    "Run a new Redis campaign to reproduce the paired cache state"
+                )
             if suite != "postgres-vs-clickhouse":
                 capacity(state["manifest"]["order_items"], args.allow_large)
                 runner = (
@@ -395,6 +471,7 @@ def execute(args) -> int:
         case "scenarios":
             descriptions = {
                 "csv-vs-parquet": REGISTRY,
+                "redis-caching": DESCRIPTION,
                 "pandas-vs-polars-vs-sql": {
                     name: task.description for name, task in TRANSFORMATIONS.items()
                 },
@@ -423,6 +500,10 @@ def execute(args) -> int:
                 from data_platform_benchmarks.reporting.pipelines import pipeline_report
 
                 print(pipeline_report(ids, output))
+            elif suites == {"redis-caching"}:
+                from data_platform_benchmarks.reporting.redis_cache import cache_report
+
+                print(cache_report(ids, output))
             else:
                 from data_platform_benchmarks.reporting.report import report
 

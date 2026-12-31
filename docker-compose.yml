@@ -34,6 +34,22 @@ services:
       interval: 3s
       timeout: 3s
       retries: 30
+  redis:
+    profiles: ["cache"]
+    image: redis:7.4.9-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99
+    cpus: ${DPB_REDIS_CPUS:-1}
+    mem_limit: ${DPB_REDIS_MEMORY:-256m}
+    environment:
+      REDISCLI_AUTH: ${DPB_REDIS_PASSWORD:-dpb_local_redis}
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDISCLI_AUTH\" --save '' --appendonly no --maxmemory 64mb --maxmemory-policy noeviction"]
+    ports: ["127.0.0.1:${DPB_REDIS_PORT:-16379}:6379"]
+    tmpfs: ["/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
 volumes:
   postgres-data:
   clickhouse-data:

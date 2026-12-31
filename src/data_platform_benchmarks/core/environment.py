@@ -18,17 +18,23 @@ def resources(engine: str) -> dict | None:
     if not shutil.which("docker"):
         return None
     try:
-        container = docker("compose", "ps", "-q", engine, capture=True).strip()
+        services = {
+            "postgres": ("5432/tcp", "15432"),
+            "clickhouse": ("8123/tcp", "18123"),
+            "redis": ("6379/tcp", "16379"),
+        }
+        port, default_port = services[engine]
+        profile = ("--profile", "cache") if engine == "redis" else ()
+        container = docker(
+            "compose", *profile, "ps", "-q", engine, capture=True
+        ).strip()
         if not container:
             return None
         import json
 
         details = json.loads(docker("inspect", container, capture=True))[0]
         bindings = details["NetworkSettings"]["Ports"]
-        port = "5432/tcp" if engine == "postgres" else "8123/tcp"
-        expected = os.getenv(
-            f"DPB_{engine.upper()}_PORT", "15432" if engine == "postgres" else "18123"
-        )
+        expected = os.getenv(f"DPB_{engine.upper()}_PORT", default_port)
         if not any(
             entry["HostPort"] == expected and entry["HostIp"] == "127.0.0.1"
             for entry in bindings.get(port) or []
@@ -78,6 +84,7 @@ def host() -> dict:
                 "clickhouse-connect",
                 "matplotlib",
                 "seaborn",
+                "redis",
             )
         },
     }

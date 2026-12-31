@@ -2,7 +2,7 @@
 
 An independent benchmark suite by **Saad El Fatine** for evaluating data-platform choices under documented conditions. It tests how query shape, data volume, physical layout and resource limits influence ingestion, storage and analytical workloads.
 
-The three implemented suites compare PostgreSQL and ClickHouse, CSV and Parquet, and Pandas, Polars and PostgreSQL SQL over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
+The four implemented suites compare analytical databases, file formats, transformation engines and Redis caching over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ flowchart LR
   D --> E["Aggregates, reports and figures"]
 ```
 
-Python and uv provide the runtime and lockfile. NumPy generates the data, SQLAlchemy and native connectors handle database access, and Polars exports samples. Pandas, Matplotlib and Seaborn produce reports and figures. PyArrow checks CSV types and referential integrity in tests. Docker Compose provides the controlled Linux deployment. Pytest, Ruff and GitHub Actions validate the project. Redis is reserved for the planned caching module.
+Python and uv provide the runtime and lockfile. NumPy generates the data, SQLAlchemy and native connectors handle database access, and Polars exports samples. Pandas, Matplotlib and Seaborn produce reports and figures. PyArrow checks CSV types and referential integrity in tests. Docker Compose provides the controlled Linux deployment. Pytest, Ruff and GitHub Actions validate the project. Redis provides the cache for the caching experiments.
 
 ## Quick start
 
@@ -58,6 +58,8 @@ The [CSV vs Parquet suite](docs/benchmarks/csv-vs-parquet.md) compares local fil
 
 The [Pandas vs Polars vs SQL suite](docs/benchmarks/pandas-vs-polars-vs-sql.md) verified four exact transformations on 100,000 order items. The [case study](docs/publications/pandas-vs-polars-vs-sql/README.md) includes all 240 samples and separates input preparation from transform-and-fetch latency.
 
+The [Redis caching suite](docs/benchmarks/redis-caching.md) recorded a **72% hit rate** on paired traces and reduced PostgreSQL attempts from 800 to 224. The [Redis case study](docs/publications/redis-caching/README.md) includes the native run and a Docker replay with identical requests and cache outcomes.
+
 ## Methodology
 
 The volume refers to `order_items`. Quick covers 10,000–100,000 rows, Standard covers 1–10 million, and Stress supports up to 100 million. Stress requires an explicit opt-in and matching Docker resource allocations. Generation and loading of 10 million or more order items also need a capacity check and explicit opt-in. The repository ships no large datasets.
@@ -71,7 +73,7 @@ Both engines execute equivalent ordered result sets. The primary timing spans qu
 | PostgreSQL vs ClickHouse | Implemented | Analytical SQL, ingestion and storage |
 | CSV vs Parquet | Implemented | Read cost, projection, codecs and compression |
 | Pandas vs Polars vs SQL | Implemented | Equivalent transformations and materialization |
-| Redis caching | Planned | Hit/miss latency, concurrency and invalidation cost |
+| Redis caching | Implemented | Paired cache-aside and direct reads, hit rate and latency |
 | Full vs Incremental Loading | Planned | Batch loads, change capture and freshness |
 | Partitioning | Planned | Pruning, maintenance and partition granularity |
 | Indexing | Planned | Read latency, build and write overhead |

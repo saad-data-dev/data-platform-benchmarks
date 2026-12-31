@@ -39,9 +39,15 @@ jobs:
           id=$(uv run dpb benchmark --suite pandas-vs-polars-vs-sql --data datasets/ecommerce-v1-10000-42 --repetitions 2)
           uv run dpb report --campaign "$id"
           test -s "results/reports/$id/report.html"
+      - name: Run and render Redis caching
+        run: |
+          make cache-start
+          id=$(uv run dpb benchmark --suite redis-caching --data datasets/ecommerce-v1-10000-42 --repetitions 2 --requests 40)
+          uv run dpb report --campaign "$id"
+          test -s "results/reports/$id/report.html"
       - name: Service logs
         if: failure()
-        run: docker compose logs --tail 100
+        run: docker compose --profile cache logs --tail 100
       - name: Stop services
         if: always()
-        run: make stop
+        run: docker compose --profile cache stop

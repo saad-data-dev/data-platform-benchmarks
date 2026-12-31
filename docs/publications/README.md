@@ -13,3 +13,5 @@ A separate [Docker Compose validation campaign](evidence/10000-compose/campaign.
 The [CSV vs Parquet publication kit](csv-vs-parquet/README.md) contains the measured storage, compression and scan results and reuse-ready charts.
 
 The [Pandas vs Polars vs SQL publication kit](pandas-vs-polars-vs-sql/README.md) contains the verified results, preparation timings, reusable figures and drafts.
+
+The [Redis caching publication kit](redis-caching/README.md) includes paired latencies, hit and miss counts and figures.

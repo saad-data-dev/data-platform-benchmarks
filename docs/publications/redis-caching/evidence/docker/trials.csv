@@ -1,0 +1,9 @@
+trial,campaign,mode,requests,successful,failures,request_success_pct,hits,misses,lookup_errors,hit_rate_pct,database_attempts
+0,fa3b3f97406e437f984560a8d5419d9a,postgres-only,200,200,0,100.0,0,0,0,,200
+0,fa3b3f97406e437f984560a8d5419d9a,redis-cache,200,200,0,100.0,144,56,0,72.0,56
+1,fa3b3f97406e437f984560a8d5419d9a,postgres-only,200,200,0,100.0,0,0,0,,200
+1,fa3b3f97406e437f984560a8d5419d9a,redis-cache,200,200,0,100.0,144,56,0,72.0,56
+2,fa3b3f97406e437f984560a8d5419d9a,postgres-only,200,200,0,100.0,0,0,0,,200
+2,fa3b3f97406e437f984560a8d5419d9a,redis-cache,200,200,0,100.0,144,56,0,72.0,56
+3,fa3b3f97406e437f984560a8d5419d9a,postgres-only,200,200,0,100.0,0,0,0,,200
+3,fa3b3f97406e437f984560a8d5419d9a,redis-cache,200,200,0,100.0,144,56,0,72.0,56
