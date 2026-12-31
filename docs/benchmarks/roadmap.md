@@ -1,0 +1,14 @@
+# Benchmark roadmap
+
+| Status | Module | Proposed experiment |
+| --- | --- | --- |
+| Implemented | PostgreSQL vs ClickHouse | Compare analytical SQL, storage and load pathways with exact output validation. |
+| Implemented | CSV vs Parquet | Compare exact scans, projections and order-range reads across CSV and three Parquet codec settings. |
+| Implemented | Pandas vs Polars vs SQL | Compare four equivalent transformations, from prepared data through ordered Python output, and report preparation separately. |
+| Planned | Redis caching | Design repeatable hit-rate and invalidation conditions. Measure hit and miss latency and added infrastructure cost. |
+| Planned | Full vs Incremental Loading | Replay identical change sets, including updates and deletes, and verify target state and freshness. |
+| Planned | Partitioning | Hold data and queries fixed, vary partition granularity, and report pruning and maintenance costs. |
+| Planned | Indexing | Vary index type and selectivity, and measure read, insert, build and storage overhead. |
+| Planned | Superset Performance | Use synthetic dashboards, isolate rendering and query phases, and vary cache state and concurrency. |
+
+A module graduates from Planned after correctness tests, a real smoke campaign, a reproducible report with explicit limits, and a technical case study with evidence. The [suite design](postgres-vs-clickhouse.md) shows the first module's experimental controls.

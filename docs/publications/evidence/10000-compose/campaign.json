@@ -1,0 +1,437 @@
+{
+  "id": "64494095d9904ae8b6e51c2be172612b",
+  "started_at": "2026-12-31T13:58:40.029916+00:00",
+  "hardware": {
+    "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5",
+    "cpu_model": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+    "logical_cpus_available": 8,
+    "MemTotal": 15961387008,
+    "MemAvailable": 7402237952,
+    "disk_total_bytes": 249792131072,
+    "disk_free_bytes": 210846609408,
+    "packages": {
+      "data-platform-benchmarks": "0.1.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "polars": "1.30.0",
+      "pyarrow": "20.0.0",
+      "psycopg": "3.2.9",
+      "sqlalchemy": "2.0.41",
+      "clickhouse-connect": "0.8.18",
+      "matplotlib": "3.10.3",
+      "seaborn": "0.13.2"
+    }
+  },
+  "settings": {
+    "layout": "reference",
+    "suite": "postgres-vs-clickhouse",
+    "profile": "quick",
+    "cache": "warm",
+    "order": "random",
+    "order_seed": 42,
+    "threads": 2,
+    "container_sample_seconds": 2,
+    "runtime_note": "Docker Engine 29.1.3 rootless, Compose 2.40.3, cgroup v2; CPU quota and memory limit verified in both container cgroups.",
+    "engines": [
+      "postgres",
+      "clickhouse"
+    ],
+    "scenarios": [
+      "count",
+      "full-scan",
+      "filtered-scan",
+      "date-range",
+      "aggregation",
+      "group-by",
+      "high-cardinality",
+      "order-by",
+      "top-n",
+      "distinct",
+      "single-join",
+      "multiple-joins",
+      "window",
+      "time-series",
+      "complex"
+    ],
+    "warmups": 1,
+    "repetitions": 3,
+    "concurrency": 1,
+    "timeout": 60
+  },
+  "load": {
+    "dataset": "datasets/ecommerce-v1-10000-42",
+    "manifest": {
+      "dataset": "ecommerce",
+      "generator_version": 1,
+      "seed": 42,
+      "order_items": 10000,
+      "tables": {
+        "customers": {
+          "rows": 1250,
+          "bytes": 17409,
+          "sha256": "5681f4c2d28a0bbc1a1b7331fa97d40597f5bdb66876e3e1ee7e452b2bad2b6b"
+        },
+        "products": {
+          "rows": 100,
+          "bytes": 1440,
+          "sha256": "a66e0bd5b297a1d692fe1e10b9df797f34276ed697c44f5bde2352e43a13275c"
+        },
+        "orders": {
+          "rows": 5000,
+          "bytes": 116993,
+          "sha256": "e36fd6a157976a855b5ad1c5c964d382d3e3095541a3946bb4f02ee9f1f1008b"
+        },
+        "order_items": {
+          "rows": 10000,
+          "bytes": 191864,
+          "sha256": "28c3d0a1fc67fe73a6e38a5b88b90a769d25f3cc2f3a9bb2683de32e9c1ac4c2"
+        },
+        "payments": {
+          "rows": 5000,
+          "bytes": 104116,
+          "sha256": "8612f5bd11e61316216c64907e75135fa7a37c7939786f13b2dc38afb196aa03"
+        },
+        "events": {
+          "rows": 10000,
+          "bytes": 244512,
+          "sha256": "67ff78be3a1e64c3994256c8589486145cebf3509040e756723e6a15b88e2db1"
+        }
+      }
+    },
+    "layout": "reference",
+    "loaded_at": "2026-12-31T13:58:38.662178+00:00",
+    "engines": {
+      "postgres": {
+        "namespace": "dpb_7787ea1f37c6",
+        "table_client_ingestion_seconds": {
+          "customers": 0.012250570999640331,
+          "products": 0.002179426999646239,
+          "orders": 0.04246129799957998,
+          "order_items": 0.14646845600054803,
+          "payments": 0.04463022900017677,
+          "events": 0.08624926100037555
+        },
+        "client_load_validate_seconds": 0.39446937999946385,
+        "client_ingestion_rows_per_second": 93795.09064349513,
+        "allocation": {
+          "container": "817deb0f29585d27876a0de9c0a0697b1216b28e7f95d39aada24d9aa994a3a1",
+          "image_id": "sha256:fbcea1bd13b6a882cd6caa6b58db3ae5c102efe50ec625b3e2a5cbc50db5bfe4",
+          "cpus": 2.0,
+          "memory_bytes": 3221225472,
+          "cpuset": "",
+          "memory_swap_bytes": 6442450944
+        },
+        "version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+        "table_storage_bytes": {
+          "customers": 172032,
+          "products": 32768,
+          "orders": 598016,
+          "order_items": 1359872,
+          "payments": 663552,
+          "events": 1302528
+        },
+        "storage_bytes": 4128768,
+        "uncompressed_payload_bytes": null,
+        "compressed_payload_bytes": null,
+        "payload_compression_ratio": null,
+        "settings": {
+          "shared_buffers": "256MB",
+          "work_mem": "4MB",
+          "max_parallel_workers_per_gather": "1",
+          "jit": "off"
+        }
+      },
+      "clickhouse": {
+        "namespace": "dpb_7787ea1f37c6",
+        "table_client_ingestion_seconds": {
+          "customers": 0.004044588000397198,
+          "products": 0.002872428999580734,
+          "orders": 0.004939107000609511,
+          "order_items": 0.006282070000452222,
+          "payments": 0.004282286000488966,
+          "events": 0.006783251999877393
+        },
+        "client_load_validate_seconds": 0.12875386700034142,
+        "client_ingestion_rows_per_second": 1073492.935714197,
+        "allocation": {
+          "container": "4e9619db638506f373adda39b184b7f329f0eeeb0f3bdb3ff42ac08ed3cc19ec",
+          "image_id": "sha256:cc6b7488017512db99bff97c493030152bb786249afdfec8b6714eaf16a6f4ae",
+          "cpus": 2.0,
+          "memory_bytes": 3221225472,
+          "cpuset": "",
+          "memory_swap_bytes": 6442450944
+        },
+        "version": "25.3.3.42",
+        "table_storage_bytes": {
+          "products": 930,
+          "events": 101047,
+          "payments": 62077,
+          "orders": 54699,
+          "order_items": 136333,
+          "customers": 9200
+        },
+        "storage_bytes": 364286,
+        "uncompressed_payload_bytes": 915237,
+        "compressed_payload_bytes": 361750,
+        "payload_compression_ratio": 2.530026261230131,
+        "settings": {
+          "max_threads": 2,
+          "use_query_cache": 0
+        }
+      }
+    }
+  },
+  "engine_state": {
+    "postgres": {
+      "version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+      "table_storage_bytes": {
+        "customers": 172032,
+        "products": 32768,
+        "orders": 598016,
+        "order_items": 1359872,
+        "payments": 663552,
+        "events": 1302528
+      },
+      "storage_bytes": 4128768,
+      "uncompressed_payload_bytes": null,
+      "compressed_payload_bytes": null,
+      "payload_compression_ratio": null,
+      "settings": {
+        "shared_buffers": "256MB",
+        "work_mem": "4MB",
+        "max_parallel_workers_per_gather": "1",
+        "jit": "off"
+      },
+      "allocation": {
+        "container": "817deb0f29585d27876a0de9c0a0697b1216b28e7f95d39aada24d9aa994a3a1",
+        "image_id": "sha256:fbcea1bd13b6a882cd6caa6b58db3ae5c102efe50ec625b3e2a5cbc50db5bfe4",
+        "cpus": 2.0,
+        "memory_bytes": 3221225472,
+        "cpuset": "",
+        "memory_swap_bytes": 6442450944
+      },
+      "csv_to_table_storage_ratio": 0.16381012447296628
+    },
+    "clickhouse": {
+      "version": "25.3.3.42",
+      "table_storage_bytes": {
+        "products": 930,
+        "events": 101047,
+        "payments": 62077,
+        "orders": 54699,
+        "order_items": 136333,
+        "customers": 9200
+      },
+      "storage_bytes": 364286,
+      "uncompressed_payload_bytes": 915237,
+      "compressed_payload_bytes": 361750,
+      "payload_compression_ratio": 2.530026261230131,
+      "settings": {
+        "max_threads": 2,
+        "use_query_cache": 0
+      },
+      "allocation": {
+        "container": "4e9619db638506f373adda39b184b7f329f0eeeb0f3bdb3ff42ac08ed3cc19ec",
+        "image_id": "sha256:cc6b7488017512db99bff97c493030152bb786249afdfec8b6714eaf16a6f4ae",
+        "cpus": 2.0,
+        "memory_bytes": 3221225472,
+        "cpuset": "",
+        "memory_swap_bytes": 6442450944
+      },
+      "csv_to_table_storage_ratio": 1.8566016810967207
+    }
+  },
+  "source": {
+    "src/data_platform_benchmarks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/cli/__init__.py": "334d0f22e6d91a51073104e8b895e3ff510ec2d2420e7416e51ec2d8d322114a",
+    "src/data_platform_benchmarks/connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/connectors/database.py": "9263f1d326cf452e2063e65892fc76df58510457fa65c5e94f25ea1320242543",
+    "src/data_platform_benchmarks/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/core/environment.py": "b839b68f6a6cab1be87ee8988588f2928246070cd8c1fb3d5ee5e6c58baa7d98",
+    "src/data_platform_benchmarks/core/model.py": "a1e9169062514955266d10ffed058232d50200986a6880f324dc84925ba33110",
+    "src/data_platform_benchmarks/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/generators/ecommerce.py": "d5aefe97514eb1fd58a5e417a07118429ad3a874d24dc64a2ec8fc38d5ed6874",
+    "src/data_platform_benchmarks/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/metrics/container.py": "70e9b9d98c759cf97acaba00dd1fdfc63e63a46678ebf5bfb79cd27b3f94dcf3",
+    "src/data_platform_benchmarks/metrics/statistics.py": "55633f985571df08e0b5193ae7ca6cc875ce865e7e75124a75ab17364eaed135",
+    "src/data_platform_benchmarks/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/reporting/report.py": "1c1deec505427cb5fa5ea70ec9effcf2c1d358544b05c633dbeb5cfec9763ace",
+    "src/data_platform_benchmarks/runners/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/runners/campaign.py": "8677297689ed9f8f5488ea590514686a7a1aba9d41ce4a506179aaba7cc93b8a",
+    "src/data_platform_benchmarks/runners/scenarios.py": "fec08ec1648ef1868eb1b5ea4d04a7738c8383faf04870d5531baeadd4a383bc",
+    "infrastructure/clickhouse-benchmark.xml": "df42ef2bd1abdedfe919ea149195b5118758aa9e4e48ed54fda2ba0a5ade73af",
+    "docker-compose.yml": "62a6c8c5852b7f376872ba5454b11546898e119196e7a5e0cd73205ecf167b9a",
+    "configs/profiles.toml": "88f7ff92b3946b35d24076b8189fb2a01e4b542d1f5f811fe845ec44e7712298",
+    "pyproject.toml": "9e8e860388a20f9e998de5ac8474b0e3c45819a41f4261647e0ceffba593ff7f",
+    "uv.lock": "92d37ddfd4442de2b6bf4604812750a035bc6c1c8dd45165abaae28323f5d44d"
+  },
+  "matched_container_limits": true,
+  "resumed_at": [],
+  "validation": {
+    "count": {
+      "postgres": {
+        "sha256": "52b4a1c9b287b689e153dddc4c1204fdbc1dc6e962948db9ac4543649c69e73d",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "52b4a1c9b287b689e153dddc4c1204fdbc1dc6e962948db9ac4543649c69e73d",
+        "rows": 1
+      }
+    },
+    "full-scan": {
+      "postgres": {
+        "sha256": "a27b0eedaa8bf2adde316f923b20cb878cad37288c2b29bc8ff39dfab9201627",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "a27b0eedaa8bf2adde316f923b20cb878cad37288c2b29bc8ff39dfab9201627",
+        "rows": 1
+      }
+    },
+    "filtered-scan": {
+      "postgres": {
+        "sha256": "470a92f52b9dd2063a4b4303d6fd560b24457aeac7993f26571ea3a38ae1ac8f",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "470a92f52b9dd2063a4b4303d6fd560b24457aeac7993f26571ea3a38ae1ac8f",
+        "rows": 1
+      }
+    },
+    "date-range": {
+      "postgres": {
+        "sha256": "76fc73db8dc0485cb21bb5aa416d19e1628b0fd7aebc50375089df740c3af2b0",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "76fc73db8dc0485cb21bb5aa416d19e1628b0fd7aebc50375089df740c3af2b0",
+        "rows": 1
+      }
+    },
+    "aggregation": {
+      "postgres": {
+        "sha256": "66c7e885626a9a09bb124b7054b17560831a651ecc499c4c5b87055a5db6117d",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "66c7e885626a9a09bb124b7054b17560831a651ecc499c4c5b87055a5db6117d",
+        "rows": 1
+      }
+    },
+    "group-by": {
+      "postgres": {
+        "sha256": "c4022e6429068b3cdfad1969caead533024a7bb294b3ba911512ef5da895e366",
+        "rows": 3
+      },
+      "clickhouse": {
+        "sha256": "c4022e6429068b3cdfad1969caead533024a7bb294b3ba911512ef5da895e366",
+        "rows": 3
+      }
+    },
+    "high-cardinality": {
+      "postgres": {
+        "sha256": "92af10c7fb9b829f0fcf356e27c404bbe1d170dfdc804e374467804df104d9b3",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "92af10c7fb9b829f0fcf356e27c404bbe1d170dfdc804e374467804df104d9b3",
+        "rows": 1
+      }
+    },
+    "order-by": {
+      "postgres": {
+        "sha256": "0770f317d8dae9f518d65f3d4087d013e483c9a4e8ba3c9f89c824e7326ecfa8",
+        "rows": 5000
+      },
+      "clickhouse": {
+        "sha256": "0770f317d8dae9f518d65f3d4087d013e483c9a4e8ba3c9f89c824e7326ecfa8",
+        "rows": 5000
+      }
+    },
+    "top-n": {
+      "postgres": {
+        "sha256": "12abedcddd1dbcdfb8e3e01a4be0caa2c11d27239060666d49d65aa1c4695b51",
+        "rows": 10
+      },
+      "clickhouse": {
+        "sha256": "12abedcddd1dbcdfb8e3e01a4be0caa2c11d27239060666d49d65aa1c4695b51",
+        "rows": 10
+      }
+    },
+    "distinct": {
+      "postgres": {
+        "sha256": "e44205de87aa0720cfcbbd7b13ba10700500a2c10a1d080b015c71a469cf2b8b",
+        "rows": 1
+      },
+      "clickhouse": {
+        "sha256": "e44205de87aa0720cfcbbd7b13ba10700500a2c10a1d080b015c71a469cf2b8b",
+        "rows": 1
+      }
+    },
+    "single-join": {
+      "postgres": {
+        "sha256": "4d706d148ce55639ac5daa1bd8fe7ed19c93be3eecd1d963174e890b46c28581",
+        "rows": 6
+      },
+      "clickhouse": {
+        "sha256": "4d706d148ce55639ac5daa1bd8fe7ed19c93be3eecd1d963174e890b46c28581",
+        "rows": 6
+      }
+    },
+    "multiple-joins": {
+      "postgres": {
+        "sha256": "e9ad780768a956dcfe67b01c4e1901eab7e7e2272260fc7479b0fa4a475761a4",
+        "rows": 18
+      },
+      "clickhouse": {
+        "sha256": "e9ad780768a956dcfe67b01c4e1901eab7e7e2272260fc7479b0fa4a475761a4",
+        "rows": 18
+      }
+    },
+    "window": {
+      "postgres": {
+        "sha256": "14250079203f78f532122b8b4bc4c970a88659e3c53e7c2b4cd181a3d237f330",
+        "rows": 30
+      },
+      "clickhouse": {
+        "sha256": "14250079203f78f532122b8b4bc4c970a88659e3c53e7c2b4cd181a3d237f330",
+        "rows": 30
+      }
+    },
+    "time-series": {
+      "postgres": {
+        "sha256": "4cb8f18a877d620899f967ef172f129a89475ee144e253f09f50ae5435a54e4c",
+        "rows": 24
+      },
+      "clickhouse": {
+        "sha256": "4cb8f18a877d620899f967ef172f129a89475ee144e253f09f50ae5435a54e4c",
+        "rows": 24
+      }
+    },
+    "complex": {
+      "postgres": {
+        "sha256": "ee69e91883838daae96e83fdfd2dbeb04d82c3b9232e0df51dd33c947c4a2eec",
+        "rows": 9
+      },
+      "clickhouse": {
+        "sha256": "ee69e91883838daae96e83fdfd2dbeb04d82c3b9232e0df51dd33c947c4a2eec",
+        "rows": 9
+      }
+    }
+  },
+  "container_observations": {
+    "postgres": {
+      "samples": 1,
+      "peak_sampled_memory_bytes": 48989471,
+      "peak_sampled_cpu_percent": 15.76
+    },
+    "clickhouse": {
+      "samples": 1,
+      "peak_sampled_memory_bytes": 192518554,
+      "peak_sampled_cpu_percent": 54.06
+    }
+  },
+  "finished_at": "2026-12-31T13:58:43.500062+00:00",
+  "failed_samples": 0
+}

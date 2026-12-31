@@ -1,0 +1,23 @@
+[quick]
+min_rows = 10000
+max_rows = 100000
+warmups = 1
+repetitions = 3
+concurrency = 1
+timeout = 60
+
+[standard]
+min_rows = 1000000
+max_rows = 10000000
+warmups = 2
+repetitions = 20
+concurrency = 1
+timeout = 180
+
+[stress]
+min_rows = 1000000
+max_rows = 100000000
+warmups = 2
+repetitions = 30
+concurrency = 4
+timeout = 600

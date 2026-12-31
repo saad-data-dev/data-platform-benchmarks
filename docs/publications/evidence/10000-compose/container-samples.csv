@@ -1,0 +1,3 @@
+engine,timestamp,docker_cpu_percent,docker_memory_bytes
+postgres,2026-12-31T13:58:41.708528+00:00,15.76,48989471
+clickhouse,2026-12-31T13:58:41.711625+00:00,54.06,192518554

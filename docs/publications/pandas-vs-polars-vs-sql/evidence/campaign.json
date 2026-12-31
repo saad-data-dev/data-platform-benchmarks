@@ -1,0 +1,208 @@
+{
+  "id": "23430124e94649dab74f0b2d1cb9ad5b",
+  "started_at": "2026-12-31T14:33:50.150277+00:00",
+  "settings": {
+    "suite": "pandas-vs-polars-vs-sql",
+    "profile": "quick",
+    "cache": "warm",
+    "order": "random",
+    "order_seed": 42,
+    "warmups": 1,
+    "repetitions": 20,
+    "timeout": 60,
+    "scenarios": [
+      "filter-project",
+      "group-products",
+      "join-rollup",
+      "window-top-orders"
+    ],
+    "runtime_note": "Local Linux Pandas and Polars clients; PostgreSQL 17.5 in rootless Docker with effective cgroup limits of 2 CPUs and 3 GiB."
+  },
+  "hardware": {
+    "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5",
+    "cpu_model": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+    "logical_cpus_available": 8,
+    "MemTotal": 15961387008,
+    "MemAvailable": 6221025280,
+    "disk_total_bytes": 249792131072,
+    "disk_free_bytes": 210676117504,
+    "packages": {
+      "data-platform-benchmarks": "0.1.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "polars": "1.30.0",
+      "pyarrow": "20.0.0",
+      "psycopg": "3.2.9",
+      "sqlalchemy": "2.0.41",
+      "clickhouse-connect": "0.8.18",
+      "matplotlib": "3.10.3",
+      "seaborn": "0.13.2"
+    }
+  },
+  "dataset": "datasets/ecommerce-v1-100000-42",
+  "manifest": {
+    "dataset": "ecommerce",
+    "generator_version": 1,
+    "seed": 42,
+    "order_items": 100000,
+    "tables": {
+      "customers": {
+        "rows": 12500,
+        "bytes": 186010,
+        "sha256": "22200ec4200b75d16b8020cda08bd72a82401a3d9b9ed777178550db3d85bc88"
+      },
+      "products": {
+        "rows": 1000,
+        "bytes": 15391,
+        "sha256": "2b9eef8c2a168775e3fc33ffd0e2f1576e7cbc4a6fad90e71349f92453c505b4"
+      },
+      "orders": {
+        "rows": 50000,
+        "bytes": 1266224,
+        "sha256": "a8c41f4b38ee5a3dd972a64ac2af43b7a457268c1978e1bbea2c15396466e0dc"
+      },
+      "order_items": {
+        "rows": 100000,
+        "bytes": 2208822,
+        "sha256": "611a8c699b09283aaac3d7b8e1119ef8ba208cd89421555a1766caace7cd50f2"
+      },
+      "payments": {
+        "rows": 50000,
+        "bytes": 1145577,
+        "sha256": "5beaaac5244e6fac6310f1c84ba17aa349687603e2cb7674495196e2721b3850"
+      },
+      "events": {
+        "rows": 100000,
+        "bytes": 2636019,
+        "sha256": "48f5969540d67469ad786f123811edd64f36b14827b05a49cb8dfa5eb6dc61ed"
+      }
+    }
+  },
+  "source": {
+    "src/data_platform_benchmarks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/cli/__init__.py": "7f916f11bfd80ee18ee723592776e0a7113ce43b14ce798d7c4f19ac6b1c82bb",
+    "src/data_platform_benchmarks/connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/connectors/database.py": "9263f1d326cf452e2063e65892fc76df58510457fa65c5e94f25ea1320242543",
+    "src/data_platform_benchmarks/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/core/environment.py": "b839b68f6a6cab1be87ee8988588f2928246070cd8c1fb3d5ee5e6c58baa7d98",
+    "src/data_platform_benchmarks/core/model.py": "a1e9169062514955266d10ffed058232d50200986a6880f324dc84925ba33110",
+    "src/data_platform_benchmarks/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/generators/ecommerce.py": "d5aefe97514eb1fd58a5e417a07118429ad3a874d24dc64a2ec8fc38d5ed6874",
+    "src/data_platform_benchmarks/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/metrics/container.py": "70e9b9d98c759cf97acaba00dd1fdfc63e63a46678ebf5bfb79cd27b3f94dcf3",
+    "src/data_platform_benchmarks/metrics/statistics.py": "55633f985571df08e0b5193ae7ca6cc875ce865e7e75124a75ab17364eaed135",
+    "src/data_platform_benchmarks/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/reporting/file_formats.py": "6a5cbcbc778e6024598786b32d78c88401945245361c4103d11dd7072bcb5da9",
+    "src/data_platform_benchmarks/reporting/pipelines.py": "3582c824b2c061243479b1691b5b8be4f1d146ef7f92ed1568f7d4b6b5b0e950",
+    "src/data_platform_benchmarks/reporting/report.py": "1c1deec505427cb5fa5ea70ec9effcf2c1d358544b05c633dbeb5cfec9763ace",
+    "src/data_platform_benchmarks/runners/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/runners/campaign.py": "8677297689ed9f8f5488ea590514686a7a1aba9d41ce4a506179aaba7cc93b8a",
+    "src/data_platform_benchmarks/runners/file_formats.py": "86cadc5e3463e2e2f3faca4f0e18610254da88a5ae47886485bdc5278f43218f",
+    "src/data_platform_benchmarks/runners/pipeline_scenarios.py": "18920be4a00219a11dd3c1a72be0924770923d8b2b8ca0437e769fa6337c5530",
+    "src/data_platform_benchmarks/runners/pipelines.py": "d8f56823a890ee9cd76fe792626fa2e2838240f95cdcc0ffabaf968f0ad10c01",
+    "src/data_platform_benchmarks/runners/scenarios.py": "fec08ec1648ef1868eb1b5ea4d04a7738c8383faf04870d5531baeadd4a383bc",
+    "infrastructure/clickhouse-benchmark.xml": "df42ef2bd1abdedfe919ea149195b5118758aa9e4e48ed54fda2ba0a5ade73af",
+    "docker-compose.yml": "62a6c8c5852b7f376872ba5454b11546898e119196e7a5e0cd73205ecf167b9a",
+    "configs/profiles.toml": "88f7ff92b3946b35d24076b8189fb2a01e4b542d1f5f811fe845ec44e7712298",
+    "pyproject.toml": "9e8e860388a20f9e998de5ac8474b0e3c45819a41f4261647e0ceffba593ff7f",
+    "uv.lock": "92d37ddfd4442de2b6bf4604812750a035bc6c1c8dd45165abaae28323f5d44d"
+  },
+  "postgres_namespace": "dpb_14326090d078",
+  "polars_threads": 1,
+  "resumed_at": [],
+  "preparation": [
+    {
+      "started_at": "2026-12-31T14:33:50.150338+00:00",
+      "pandas_seconds": 0.31429012100124964,
+      "polars_seconds": 0.045080408999638166,
+      "postgres_table_copy_seconds": {
+        "customers": 0.022484013001303538,
+        "products": 0.004636679001123412,
+        "orders": 0.4199655989996245,
+        "order_items": 1.560307431000183,
+        "payments": 0.4008164500010025,
+        "events": 0.7939280419996066
+      },
+      "postgres_seconds": 3.4270442619999812
+    }
+  ],
+  "postgres": {
+    "version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+    "allocation": {
+      "container": "817deb0f29585d27876a0de9c0a0697b1216b28e7f95d39aada24d9aa994a3a1",
+      "image_id": "sha256:fbcea1bd13b6a882cd6caa6b58db3ae5c102efe50ec625b3e2a5cbc50db5bfe4",
+      "cpus": 2.0,
+      "memory_bytes": 3221225472,
+      "cpuset": "",
+      "memory_swap_bytes": 6442450944
+    },
+    "server_settings": {
+      "shared_buffers": "256MB",
+      "work_mem": "4MB",
+      "max_parallel_workers_per_gather": "1",
+      "jit": "off"
+    },
+    "session_max_parallel_workers_per_gather": 0
+  },
+  "validation": {
+    "filter-project": {
+      "pandas": {
+        "rows": 11541,
+        "sha256": "b69c62ce933fb0f132930bd11240dedcde2c3dd3cdc83c7daa48e16048b6b651"
+      },
+      "polars": {
+        "rows": 11541,
+        "sha256": "b69c62ce933fb0f132930bd11240dedcde2c3dd3cdc83c7daa48e16048b6b651"
+      },
+      "postgres": {
+        "rows": 11541,
+        "sha256": "b69c62ce933fb0f132930bd11240dedcde2c3dd3cdc83c7daa48e16048b6b651"
+      }
+    },
+    "group-products": {
+      "pandas": {
+        "rows": 1000,
+        "sha256": "922da51deb3e56648a569fb98edb0a928b4e697eb134cbcefe09d7155af2c8e0"
+      },
+      "polars": {
+        "rows": 1000,
+        "sha256": "922da51deb3e56648a569fb98edb0a928b4e697eb134cbcefe09d7155af2c8e0"
+      },
+      "postgres": {
+        "rows": 1000,
+        "sha256": "922da51deb3e56648a569fb98edb0a928b4e697eb134cbcefe09d7155af2c8e0"
+      }
+    },
+    "join-rollup": {
+      "pandas": {
+        "rows": 18,
+        "sha256": "a69b19fcf226785a09ef649c817cde248ae91fa3fe97dac7ea1888540a329ff7"
+      },
+      "polars": {
+        "rows": 18,
+        "sha256": "a69b19fcf226785a09ef649c817cde248ae91fa3fe97dac7ea1888540a329ff7"
+      },
+      "postgres": {
+        "rows": 18,
+        "sha256": "a69b19fcf226785a09ef649c817cde248ae91fa3fe97dac7ea1888540a329ff7"
+      }
+    },
+    "window-top-orders": {
+      "pandas": {
+        "rows": 30,
+        "sha256": "dea9e5cd8e0e528488254a2dec48947526047afe28bef8fc5d37422de011d0d7"
+      },
+      "polars": {
+        "rows": 30,
+        "sha256": "dea9e5cd8e0e528488254a2dec48947526047afe28bef8fc5d37422de011d0d7"
+      },
+      "postgres": {
+        "rows": 30,
+        "sha256": "dea9e5cd8e0e528488254a2dec48947526047afe28bef8fc5d37422de011d0d7"
+      }
+    }
+  },
+  "finished_at": "2026-12-31T14:34:02.318259+00:00",
+  "failed_samples": 0
+}

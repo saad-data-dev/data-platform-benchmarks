@@ -1,0 +1,214 @@
+{
+  "id": "29dcb3725ce442f6b0b8512e5634a0be",
+  "started_at": "2026-12-31T14:08:50.143529+00:00",
+  "settings": {
+    "suite": "csv-vs-parquet",
+    "profile": "quick",
+    "cache": "warm",
+    "order": "random",
+    "order_seed": 42,
+    "warmups": 1,
+    "repetitions": 20,
+    "formats": [
+      "csv",
+      "parquet-none",
+      "parquet-snappy",
+      "parquet-zstd"
+    ],
+    "row_group_size": 16384,
+    "scenarios": [
+      "full-scan",
+      "projection",
+      "order-range"
+    ],
+    "runtime_note": null
+  },
+  "source": {
+    "src/data_platform_benchmarks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/cli/__init__.py": "c66b4d03d288b9e364bfb8a83d61beb33bd46af8374f819b820c3aac6776f3a9",
+    "src/data_platform_benchmarks/connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/connectors/database.py": "9263f1d326cf452e2063e65892fc76df58510457fa65c5e94f25ea1320242543",
+    "src/data_platform_benchmarks/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/core/environment.py": "b839b68f6a6cab1be87ee8988588f2928246070cd8c1fb3d5ee5e6c58baa7d98",
+    "src/data_platform_benchmarks/core/model.py": "a1e9169062514955266d10ffed058232d50200986a6880f324dc84925ba33110",
+    "src/data_platform_benchmarks/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/generators/ecommerce.py": "d5aefe97514eb1fd58a5e417a07118429ad3a874d24dc64a2ec8fc38d5ed6874",
+    "src/data_platform_benchmarks/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/metrics/container.py": "70e9b9d98c759cf97acaba00dd1fdfc63e63a46678ebf5bfb79cd27b3f94dcf3",
+    "src/data_platform_benchmarks/metrics/statistics.py": "55633f985571df08e0b5193ae7ca6cc875ce865e7e75124a75ab17364eaed135",
+    "src/data_platform_benchmarks/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/reporting/file_formats.py": "6a5cbcbc778e6024598786b32d78c88401945245361c4103d11dd7072bcb5da9",
+    "src/data_platform_benchmarks/reporting/report.py": "1c1deec505427cb5fa5ea70ec9effcf2c1d358544b05c633dbeb5cfec9763ace",
+    "src/data_platform_benchmarks/runners/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/runners/campaign.py": "8677297689ed9f8f5488ea590514686a7a1aba9d41ce4a506179aaba7cc93b8a",
+    "src/data_platform_benchmarks/runners/file_formats.py": "86cadc5e3463e2e2f3faca4f0e18610254da88a5ae47886485bdc5278f43218f",
+    "src/data_platform_benchmarks/runners/scenarios.py": "fec08ec1648ef1868eb1b5ea4d04a7738c8383faf04870d5531baeadd4a383bc",
+    "infrastructure/clickhouse-benchmark.xml": "df42ef2bd1abdedfe919ea149195b5118758aa9e4e48ed54fda2ba0a5ade73af",
+    "docker-compose.yml": "62a6c8c5852b7f376872ba5454b11546898e119196e7a5e0cd73205ecf167b9a",
+    "configs/profiles.toml": "88f7ff92b3946b35d24076b8189fb2a01e4b542d1f5f811fe845ec44e7712298",
+    "pyproject.toml": "9e8e860388a20f9e998de5ac8474b0e3c45819a41f4261647e0ceffba593ff7f",
+    "uv.lock": "92d37ddfd4442de2b6bf4604812750a035bc6c1c8dd45165abaae28323f5d44d"
+  },
+  "hardware": {
+    "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5",
+    "cpu_model": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+    "logical_cpus_available": 8,
+    "MemTotal": 15961387008,
+    "MemAvailable": 6029611008,
+    "disk_total_bytes": 249792131072,
+    "disk_free_bytes": 210708938752,
+    "packages": {
+      "data-platform-benchmarks": "0.1.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "polars": "1.30.0",
+      "pyarrow": "20.0.0",
+      "psycopg": "3.2.9",
+      "sqlalchemy": "2.0.41",
+      "clickhouse-connect": "0.8.18",
+      "matplotlib": "3.10.3",
+      "seaborn": "0.13.2"
+    }
+  },
+  "dataset": "datasets/ecommerce-v1-100000-42",
+  "manifest": {
+    "dataset": "ecommerce",
+    "generator_version": 1,
+    "seed": 42,
+    "order_items": 100000,
+    "tables": {
+      "customers": {
+        "rows": 12500,
+        "bytes": 186010,
+        "sha256": "22200ec4200b75d16b8020cda08bd72a82401a3d9b9ed777178550db3d85bc88"
+      },
+      "products": {
+        "rows": 1000,
+        "bytes": 15391,
+        "sha256": "2b9eef8c2a168775e3fc33ffd0e2f1576e7cbc4a6fad90e71349f92453c505b4"
+      },
+      "orders": {
+        "rows": 50000,
+        "bytes": 1266224,
+        "sha256": "a8c41f4b38ee5a3dd972a64ac2af43b7a457268c1978e1bbea2c15396466e0dc"
+      },
+      "order_items": {
+        "rows": 100000,
+        "bytes": 2208822,
+        "sha256": "611a8c699b09283aaac3d7b8e1119ef8ba208cd89421555a1766caace7cd50f2"
+      },
+      "payments": {
+        "rows": 50000,
+        "bytes": 1145577,
+        "sha256": "5beaaac5244e6fac6310f1c84ba17aa349687603e2cb7674495196e2721b3850"
+      },
+      "events": {
+        "rows": 100000,
+        "bytes": 2636019,
+        "sha256": "48f5969540d67469ad786f123811edd64f36b14827b05a49cb8dfa5eb6dc61ed"
+      }
+    }
+  },
+  "files": {
+    "csv": {
+      "path": "datasets/ecommerce-v1-100000-42/order_items.csv",
+      "codec": null,
+      "bytes": 2208822,
+      "sha256": "611a8c699b09283aaac3d7b8e1119ef8ba208cd89421555a1766caace7cd50f2",
+      "row_groups": null,
+      "conversion_seconds": null,
+      "csv_to_file_ratio": 1.0,
+      "uncompressed_parquet_to_file_ratio": null
+    },
+    "parquet-none": {
+      "path": "results/raw/29dcb3725ce442f6b0b8512e5634a0be/files/parquet-none.parquet",
+      "codec": "NONE",
+      "bytes": 4007080,
+      "sha256": "1e737f0409655c9eb06220fc7ba494ab426052fd5ad35c27820861a831133400",
+      "row_groups": 7,
+      "conversion_seconds": 0.031413198000336706,
+      "csv_to_file_ratio": 0.5512298232129131,
+      "uncompressed_parquet_to_file_ratio": 1.0
+    },
+    "parquet-snappy": {
+      "path": "results/raw/29dcb3725ce442f6b0b8512e5634a0be/files/parquet-snappy.parquet",
+      "codec": "snappy",
+      "bytes": 1233984,
+      "sha256": "00afef0f5cfb76ecc6722bbab4ec0742563ebf283266fa0037fa334b8ef11df7",
+      "row_groups": 7,
+      "conversion_seconds": 0.03785874799996236,
+      "csv_to_file_ratio": 1.7899924148125097,
+      "uncompressed_parquet_to_file_ratio": 3.247270629116747
+    },
+    "parquet-zstd": {
+      "path": "results/raw/29dcb3725ce442f6b0b8512e5634a0be/files/parquet-zstd.parquet",
+      "codec": "zstd",
+      "bytes": 458635,
+      "sha256": "b5367701a2fb258ecffe2bf48a144e21ef65463bd15d142e6d59ef4c0215192a",
+      "row_groups": 7,
+      "conversion_seconds": 0.03847754699927464,
+      "csv_to_file_ratio": 4.8160781449300645,
+      "uncompressed_parquet_to_file_ratio": 8.736969485538609
+    }
+  },
+  "resumed_at": [],
+  "validation": {
+    "full-scan": {
+      "csv": {
+        "rows": 100000,
+        "sha256": "b889581a90537d1dee0d2820f39fd1441df4792368d40e16bf58242a656138df"
+      },
+      "parquet-none": {
+        "rows": 100000,
+        "sha256": "b889581a90537d1dee0d2820f39fd1441df4792368d40e16bf58242a656138df"
+      },
+      "parquet-snappy": {
+        "rows": 100000,
+        "sha256": "b889581a90537d1dee0d2820f39fd1441df4792368d40e16bf58242a656138df"
+      },
+      "parquet-zstd": {
+        "rows": 100000,
+        "sha256": "b889581a90537d1dee0d2820f39fd1441df4792368d40e16bf58242a656138df"
+      }
+    },
+    "projection": {
+      "csv": {
+        "rows": 100000,
+        "sha256": "63d5553764b5d2d85d6df58fcabbdf2e63452cdb25e1c144a58d2bde357515bd"
+      },
+      "parquet-none": {
+        "rows": 100000,
+        "sha256": "63d5553764b5d2d85d6df58fcabbdf2e63452cdb25e1c144a58d2bde357515bd"
+      },
+      "parquet-snappy": {
+        "rows": 100000,
+        "sha256": "63d5553764b5d2d85d6df58fcabbdf2e63452cdb25e1c144a58d2bde357515bd"
+      },
+      "parquet-zstd": {
+        "rows": 100000,
+        "sha256": "63d5553764b5d2d85d6df58fcabbdf2e63452cdb25e1c144a58d2bde357515bd"
+      }
+    },
+    "order-range": {
+      "csv": {
+        "rows": 5000,
+        "sha256": "c69034c4ff5d5f04bfee17e9de2ee9bfb832fb33dabe29db663f53fb56ccff52"
+      },
+      "parquet-none": {
+        "rows": 5000,
+        "sha256": "c69034c4ff5d5f04bfee17e9de2ee9bfb832fb33dabe29db663f53fb56ccff52"
+      },
+      "parquet-snappy": {
+        "rows": 5000,
+        "sha256": "c69034c4ff5d5f04bfee17e9de2ee9bfb832fb33dabe29db663f53fb56ccff52"
+      },
+      "parquet-zstd": {
+        "rows": 5000,
+        "sha256": "c69034c4ff5d5f04bfee17e9de2ee9bfb832fb33dabe29db663f53fb56ccff52"
+      }
+    }
+  },
+  "finished_at": "2026-12-31T14:08:53.390654+00:00",
+  "failed_samples": 0
+}

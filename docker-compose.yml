@@ -1,0 +1,39 @@
+name: data-platform-benchmarks
+services:
+  postgres:
+    image: postgres:17.5-bookworm@sha256:fbcea1bd13b6a882cd6caa6b58db3ae5c102efe50ec625b3e2a5cbc50db5bfe4
+    cpus: ${DPB_CPUS:-2}
+    mem_limit: ${DPB_MEMORY:-3g}
+    environment:
+      POSTGRES_DB: dpb
+      POSTGRES_USER: dpb
+      POSTGRES_PASSWORD: ${DPB_POSTGRES_PASSWORD:-dpb_local_postgres}
+    command: ["postgres", "-c", "timezone=UTC", "-c", "shared_buffers=256MB", "-c", "max_parallel_workers_per_gather=1", "-c", "jit=off"]
+    ports: ["127.0.0.1:${DPB_POSTGRES_PORT:-15432}:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dpb -d dpb"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.3.3.42@sha256:cc6b7488017512db99bff97c493030152bb786249afdfec8b6714eaf16a6f4ae
+    cpus: ${DPB_CPUS:-2}
+    mem_limit: ${DPB_MEMORY:-3g}
+    environment:
+      CLICKHOUSE_DB: dpb
+      CLICKHOUSE_USER: dpb
+      CLICKHOUSE_PASSWORD: ${DPB_CLICKHOUSE_PASSWORD:-dpb_local_clickhouse}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports: ["127.0.0.1:${DPB_CLICKHOUSE_PORT:-18123}:8123"]
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./infrastructure/clickhouse-benchmark.xml:/etc/clickhouse-server/config.d/benchmark.xml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --host 127.0.0.1 --user dpb --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1'"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  postgres-data:
+  clickhouse-data:

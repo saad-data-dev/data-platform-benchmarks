@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: Data Platform Benchmarks
+message: If you use this software, please cite it using this metadata.
+type: software
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: El Fatine
+    given-names: Saad
+    website: https://www.linkedin.com/in/saad-el-fatine/
+keywords:
+  - data engineering
+  - reproducibility
+  - performance benchmarks

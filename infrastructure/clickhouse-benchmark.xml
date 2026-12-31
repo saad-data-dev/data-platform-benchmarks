@@ -1,0 +1,5 @@
+<clickhouse>
+    <background_schedule_pool_size>32</background_schedule_pool_size>
+    <mark_cache_size>134217728</mark_cache_size>
+    <uncompressed_cache_size>67108864</uncompressed_cache_size>
+</clickhouse>
