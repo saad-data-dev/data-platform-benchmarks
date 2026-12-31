@@ -1,0 +1,182 @@
+{
+  "id": "a0807d2cf1334585a7d7f30f63a7164b",
+  "started_at": "2026-12-31T16:25:31.253580+00:00",
+  "manifest": {
+    "dataset": "ecommerce",
+    "generator_version": 1,
+    "seed": 42,
+    "order_items": 100000,
+    "tables": {
+      "customers": {
+        "rows": 12500,
+        "bytes": 186010,
+        "sha256": "22200ec4200b75d16b8020cda08bd72a82401a3d9b9ed777178550db3d85bc88"
+      },
+      "products": {
+        "rows": 1000,
+        "bytes": 15391,
+        "sha256": "2b9eef8c2a168775e3fc33ffd0e2f1576e7cbc4a6fad90e71349f92453c505b4"
+      },
+      "orders": {
+        "rows": 50000,
+        "bytes": 1266224,
+        "sha256": "a8c41f4b38ee5a3dd972a64ac2af43b7a457268c1978e1bbea2c15396466e0dc"
+      },
+      "order_items": {
+        "rows": 100000,
+        "bytes": 2208822,
+        "sha256": "611a8c699b09283aaac3d7b8e1119ef8ba208cd89421555a1766caace7cd50f2"
+      },
+      "payments": {
+        "rows": 50000,
+        "bytes": 1145577,
+        "sha256": "5beaaac5244e6fac6310f1c84ba17aa349687603e2cb7674495196e2721b3850"
+      },
+      "events": {
+        "rows": 100000,
+        "bytes": 2636019,
+        "sha256": "48f5969540d67469ad786f123811edd64f36b14827b05a49cb8dfa5eb6dc61ed"
+      }
+    }
+  },
+  "dataset": "datasets/ecommerce-v1-100000-42",
+  "settings": {
+    "suite": "indexing",
+    "profile": "quick",
+    "order": "random",
+    "order_seed": 42,
+    "repetitions": 6,
+    "warmups": 1,
+    "timeout": 60,
+    "scenarios": [
+      "date-range",
+      "customer-date",
+      "broad-range",
+      "insert-batch",
+      "update-date"
+    ],
+    "runtime_note": null
+  },
+  "source": {
+    "src/data_platform_benchmarks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/cli/__init__.py": "2666fe9ca8dc51787f1fca29be4407fdacdfab1af021c5ea27c0e1be7a015301",
+    "src/data_platform_benchmarks/connectors/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/connectors/database.py": "9263f1d326cf452e2063e65892fc76df58510457fa65c5e94f25ea1320242543",
+    "src/data_platform_benchmarks/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/core/environment.py": "1649692d692eb2c1deb93a8532548289dce71f182db00bc12f32854418414ec0",
+    "src/data_platform_benchmarks/core/model.py": "a1e9169062514955266d10ffed058232d50200986a6880f324dc84925ba33110",
+    "src/data_platform_benchmarks/generators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/generators/ecommerce.py": "d5aefe97514eb1fd58a5e417a07118429ad3a874d24dc64a2ec8fc38d5ed6874",
+    "src/data_platform_benchmarks/metrics/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/metrics/container.py": "70e9b9d98c759cf97acaba00dd1fdfc63e63a46678ebf5bfb79cd27b3f94dcf3",
+    "src/data_platform_benchmarks/metrics/statistics.py": "55633f985571df08e0b5193ae7ca6cc875ce865e7e75124a75ab17364eaed135",
+    "src/data_platform_benchmarks/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/reporting/file_formats.py": "6a5cbcbc778e6024598786b32d78c88401945245361c4103d11dd7072bcb5da9",
+    "src/data_platform_benchmarks/reporting/indexing.py": "bf671ce57777dca32a9208797d25b8fa2a95a83887b34b185b4b21315ad0cb9c",
+    "src/data_platform_benchmarks/reporting/loading.py": "7e20e41eb08d9543adf880476ced9bb11201509e4d9f9588fd23a6a837d039e2",
+    "src/data_platform_benchmarks/reporting/partitioning.py": "7e91690ee4447d4b1e17a7b5b4e9db02d2acbcfc31cbec24a8ca0c840bfaed0a",
+    "src/data_platform_benchmarks/reporting/pipelines.py": "3582c824b2c061243479b1691b5b8be4f1d146ef7f92ed1568f7d4b6b5b0e950",
+    "src/data_platform_benchmarks/reporting/redis_cache.py": "7af1dd7f5669eb9aaf7001e0c916bf8804b095c352c89dd76faffcf76b593823",
+    "src/data_platform_benchmarks/reporting/report.py": "1c1deec505427cb5fa5ea70ec9effcf2c1d358544b05c633dbeb5cfec9763ace",
+    "src/data_platform_benchmarks/runners/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_platform_benchmarks/runners/campaign.py": "8677297689ed9f8f5488ea590514686a7a1aba9d41ce4a506179aaba7cc93b8a",
+    "src/data_platform_benchmarks/runners/file_formats.py": "86cadc5e3463e2e2f3faca4f0e18610254da88a5ae47886485bdc5278f43218f",
+    "src/data_platform_benchmarks/runners/indexing.py": "2c98f33feac89dffaf27b5341eb814ee3ee5ee62a3ba88e7bdf738645bcac202",
+    "src/data_platform_benchmarks/runners/loading.py": "6d5aded11a1e0d9d9ac527767903933754001da44b76f492f8a81c2b0130c22a",
+    "src/data_platform_benchmarks/runners/partitioning.py": "acef42307643ea7e4f5fc450889d09beb9b9751e6e9e2eb19a29ffff4bd1bfda",
+    "src/data_platform_benchmarks/runners/pipeline_scenarios.py": "18920be4a00219a11dd3c1a72be0924770923d8b2b8ca0437e769fa6337c5530",
+    "src/data_platform_benchmarks/runners/pipelines.py": "d8f56823a890ee9cd76fe792626fa2e2838240f95cdcc0ffabaf968f0ad10c01",
+    "src/data_platform_benchmarks/runners/redis_cache.py": "f6d195e23757f4e5e20ada9361a2d8ca9498c0c7816c28b87d396b1aaf5a3dd6",
+    "src/data_platform_benchmarks/runners/scenarios.py": "fec08ec1648ef1868eb1b5ea4d04a7738c8383faf04870d5531baeadd4a383bc",
+    "infrastructure/clickhouse-benchmark.xml": "df42ef2bd1abdedfe919ea149195b5118758aa9e4e48ed54fda2ba0a5ade73af",
+    "docker-compose.yml": "b8d06d0cfb51cc2f0532af87f2cb24b6a6b1089478c86ac600b2ea94e839a59d",
+    "configs/profiles.toml": "88f7ff92b3946b35d24076b8189fb2a01e4b542d1f5f811fe845ec44e7712298",
+    "pyproject.toml": "53fee9fe822c151793d96f33fc25ffd4857d184f30ff4f245c0b11ea7d395b11",
+    "uv.lock": "ad3d1119c96158ae897194d4e8365fc95c3f9d3f805493fe17fa708c8bd2d8bb"
+  },
+  "hardware": {
+    "os": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+    "python": "3.13.5",
+    "cpu_model": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+    "logical_cpus_available": 8,
+    "MemTotal": 15961387008,
+    "MemAvailable": 5246644224,
+    "disk_total_bytes": 249792131072,
+    "disk_free_bytes": 208394747904,
+    "packages": {
+      "data-platform-benchmarks": "0.1.0",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "polars": "1.30.0",
+      "pyarrow": "20.0.0",
+      "psycopg": "3.2.9",
+      "sqlalchemy": "2.0.41",
+      "clickhouse-connect": "0.8.18",
+      "matplotlib": "3.10.3",
+      "seaborn": "0.13.2",
+      "redis": "6.2.0"
+    }
+  },
+  "layouts": {
+    "pk_only": {
+      "definition": null,
+      "secondary_index_bytes": 0,
+      "build_ms": 0.0,
+      "total_bytes": 11190272
+    },
+    "btree_date": {
+      "definition": "USING btree (order_day)",
+      "secondary_index_bytes": 720896,
+      "build_ms": 25.61926099951961,
+      "total_bytes": 11911168
+    },
+    "btree_customer_date": {
+      "definition": "USING btree (customer_id, order_day)",
+      "secondary_index_bytes": 2400256,
+      "build_ms": 48.963331999402726,
+      "total_bytes": 13590528
+    },
+    "brin_date": {
+      "definition": "USING brin (order_day) WITH (pages_per_range = 16)",
+      "secondary_index_bytes": 24576,
+      "build_ms": 15.071210998939932,
+      "total_bytes": 11239424
+    }
+  },
+  "postgres": {
+    "version": "PostgreSQL 17.5 (Debian 17.5-1.pgdg120+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+    "settings": {
+      "shared_buffers": "256MB",
+      "work_mem": "4MB",
+      "max_parallel_workers_per_gather": "1",
+      "jit": "off"
+    },
+    "session_max_parallel_workers_per_gather": 0,
+    "allocation": {
+      "container": "817deb0f29585d27876a0de9c0a0697b1216b28e7f95d39aada24d9aa994a3a1",
+      "image_id": "sha256:fbcea1bd13b6a882cd6caa6b58db3ae5c102efe50ec625b3e2a5cbc50db5bfe4",
+      "cpus": 2.0,
+      "memory_bytes": 3221225472,
+      "cpuset": "",
+      "memory_swap_bytes": 6442450944
+    },
+    "namespace": "dpb_a0807d2cf133"
+  },
+  "read_validation": {
+    "date-range": {
+      "digest": "f4167f91001eedcea0684d8d4b208416f68c4a0e247b8f219e557b6b543d6a0c",
+      "matched_items": 1038
+    },
+    "customer-date": {
+      "digest": "b8af617ff1747f255007080e8af1c1bdc0ebe2a339e71bc15b30448b4b2d7f0a",
+      "matched_items": 28
+    },
+    "broad-range": {
+      "digest": "191b288d78754d4a9ecd8ded11d2a1ad13296b597e0d93ed3fa67061918d5e19",
+      "matched_items": 58376
+    }
+  },
+  "expected_write_rows": 1000,
+  "finished_at": "2026-12-31T16:26:11.130106+00:00",
+  "failed_samples": 0
+}

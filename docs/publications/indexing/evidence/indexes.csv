@@ -1,0 +1,5 @@
+campaign,layout,definition,secondary_index_bytes,build_ms,total_bytes
+a0807d2cf1334585a7d7f30f63a7164b,pk_only,,0,0.0,11190272
+a0807d2cf1334585a7d7f30f63a7164b,btree_date,USING btree (order_day),720896,25.61926099951961,11911168
+a0807d2cf1334585a7d7f30f63a7164b,btree_customer_date,"USING btree (customer_id, order_day)",2400256,48.963331999402726,13590528
+a0807d2cf1334585a7d7f30f63a7164b,brin_date,USING brin (order_day) WITH (pages_per_range = 16),24576,15.071210998939932,11239424

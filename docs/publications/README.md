@@ -19,3 +19,5 @@ The [Redis caching publication kit](redis-caching/README.md) includes paired lat
 The [Full vs Incremental Loading publication kit](full-vs-incremental/README.md) includes the measured load times, change counts, figure and drafts.
 
 The [PostgreSQL Partitioning publication kit](partitioning/README.md) includes verified results, plans and charts.
+
+The [PostgreSQL Indexing publication kit](indexing/README.md) includes read and write results, query plans and construction costs.
