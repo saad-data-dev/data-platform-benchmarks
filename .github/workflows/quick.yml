@@ -45,6 +45,11 @@ jobs:
           id=$(uv run dpb benchmark --suite redis-caching --data datasets/ecommerce-v1-10000-42 --repetitions 2 --requests 40)
           uv run dpb report --campaign "$id"
           test -s "results/reports/$id/report.html"
+      - name: Run and render Full vs Incremental Loading
+        run: |
+          id=$(uv run dpb benchmark --suite full-vs-incremental --data datasets/ecommerce-v1-10000-42 --repetitions 2)
+          uv run dpb report --campaign "$id"
+          test -s "results/reports/$id/report.html"
       - name: Service logs
         if: failure()
         run: docker compose --profile cache logs --tail 100

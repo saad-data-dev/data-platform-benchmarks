@@ -15,3 +15,5 @@ The [CSV vs Parquet publication kit](csv-vs-parquet/README.md) contains the meas
 The [Pandas vs Polars vs SQL publication kit](pandas-vs-polars-vs-sql/README.md) contains the verified results, preparation timings, reusable figures and drafts.
 
 The [Redis caching publication kit](redis-caching/README.md) includes paired latencies, hit and miss counts and figures.
+
+The [Full vs Incremental Loading publication kit](full-vs-incremental/README.md) includes the measured load times, change counts, figure and drafts.

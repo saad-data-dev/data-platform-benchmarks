@@ -20,6 +20,8 @@ from data_platform_benchmarks.runners.file_formats import (
     REGISTRY,
     file_campaign,
 )
+from data_platform_benchmarks.runners.loading import DESCRIPTION as LOADING_SCENARIOS
+from data_platform_benchmarks.runners.loading import loading_campaign
 from data_platform_benchmarks.runners.pipeline_scenarios import TRANSFORMATIONS
 from data_platform_benchmarks.runners.pipelines import pipeline_campaign
 from data_platform_benchmarks.runners.redis_cache import DESCRIPTION, redis_campaign
@@ -30,6 +32,7 @@ SUITES = (
     "csv-vs-parquet",
     "pandas-vs-polars-vs-sql",
     "redis-caching",
+    "full-vs-incremental",
 )
 
 
@@ -302,6 +305,48 @@ def run_cache_benchmark(args, profile: dict) -> str:
     )
 
 
+def run_loading_benchmark(args, profile: dict) -> str:
+    if (
+        args.profile != "quick"
+        or args.engines
+        or args.layout != "reference"
+        or args.cache != "warm"
+        or args.formats
+        or args.row_group_size
+        or args.concurrency not in (None, 1)
+        or args.threads is not None
+        or args.container_sample_seconds is not None
+    ):
+        raise ValueError(
+            "Full vs Incremental uses a single PostgreSQL client and the warm Quick profile"
+        )
+    rows = read_json(args.data / "manifest.json")["order_items"]
+    if not profile["min_rows"] <= rows <= profile["max_rows"]:
+        raise ValueError(
+            f"quick requires {profile['min_rows']} to {profile['max_rows']} order items"
+        )
+    warmups = profile["warmups"] if args.warmups is None else args.warmups
+    repetitions = args.repetitions or 8
+    if not 1 <= warmups <= 5 or repetitions > 20:
+        raise ValueError("Use 1–5 warm-ups and at most 20 repetitions")
+    return loading_campaign(
+        args.data,
+        {
+            "suite": args.suite,
+            "profile": args.profile,
+            "order": args.order,
+            "order_seed": args.order_seed,
+            "repetitions": repetitions,
+            "warmups": warmups,
+            "timeout": args.timeout or profile["timeout"],
+            "scenarios": selection(
+                args.scenarios or ",".join(LOADING_SCENARIOS), LOADING_SCENARIOS
+            ),
+            "runtime_note": args.runtime_note,
+        },
+    )
+
+
 def execute(args) -> int:
     match args.command:
         case "doctor":
@@ -361,6 +406,7 @@ def execute(args) -> int:
                 "csv-vs-parquet": run_file_benchmark,
                 "pandas-vs-polars-vs-sql": run_pipeline_benchmark,
                 "redis-caching": run_cache_benchmark,
+                "full-vs-incremental": run_loading_benchmark,
             }.get(args.suite)
             if runner is not None:
                 cid = runner(args, profile)
@@ -434,6 +480,10 @@ def execute(args) -> int:
             campaign_id = identifier(args.campaign)
             state = read_json(Path("results/raw") / campaign_id / "campaign.json")
             suite = state["settings"]["suite"]
+            if suite == "full-vs-incremental":
+                raise ValueError(
+                    "Run a new loading campaign to rebuild identical starting states"
+                )
             if suite == "redis-caching":
                 raise ValueError(
                     "Run a new Redis campaign to reproduce the paired cache state"
@@ -472,6 +522,7 @@ def execute(args) -> int:
             descriptions = {
                 "csv-vs-parquet": REGISTRY,
                 "redis-caching": DESCRIPTION,
+                "full-vs-incremental": LOADING_SCENARIOS,
                 "pandas-vs-polars-vs-sql": {
                     name: task.description for name, task in TRANSFORMATIONS.items()
                 },
@@ -504,6 +555,10 @@ def execute(args) -> int:
                 from data_platform_benchmarks.reporting.redis_cache import cache_report
 
                 print(cache_report(ids, output))
+            elif suites == {"full-vs-incremental"}:
+                from data_platform_benchmarks.reporting.loading import loading_report
+
+                print(loading_report(ids, output))
             else:
                 from data_platform_benchmarks.reporting.report import report
 

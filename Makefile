@@ -5,7 +5,7 @@ DATA ?= datasets/ecommerce-v1-$(ROWS)-$(SEED)
 CAMPAIGN ?=
 DPB = $(UV) run dpb
 
-.PHONY: sync lint test integration doctor start status stop generate load quick files-quick pipelines-quick cache-start cache-stop redis-quick report charts
+.PHONY: sync lint test integration doctor start status stop generate load quick files-quick pipelines-quick cache-start cache-stop redis-quick loading-quick report charts
 sync:
 	$(UV) sync --locked
 lint:
@@ -39,6 +39,8 @@ cache-stop:
 	docker compose --profile cache stop postgres redis
 redis-quick:
 	$(DPB) benchmark --suite redis-caching --data "$(DATA)" --profile quick
+loading-quick:
+	$(DPB) benchmark --suite full-vs-incremental --data "$(DATA)" --profile quick
 report:
 	$(DPB) report --campaign "$(CAMPAIGN)"
 charts:
