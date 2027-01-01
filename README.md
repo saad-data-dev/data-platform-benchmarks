@@ -1,5 +1,13 @@
 # Data Platform Benchmarks
 
+[![CI](https://github.com/saad-data-dev/data-platform-benchmarks/actions/workflows/quick.yml/badge.svg?branch=main)](https://github.com/saad-data-dev/data-platform-benchmarks/actions/workflows/quick.yml) · [Portfolio case study](https://saadelfatine.com/en/projects/data-platform-benchmarks/)
+
+### Selected measured result
+
+![CSV and Parquet file sizes for the measured formats](docs/publications/csv-vs-parquet/figures/storage.png)
+
+*100,000 synthetic order items, identical schema: Zstandard Parquet occupied 458,635 bytes versus 2,208,822 bytes for CSV (79% less storage). See the [full case study](docs/publications/csv-vs-parquet/README.md) for methodology and limitations.*
+
 An independent benchmark suite by **Saad El Fatine** for evaluating data-platform choices under documented conditions. It tests how query shape, data volume, physical layout and resource limits influence ingestion, storage and analytical workloads.
 
 The eight implemented suites compare analytical databases, file formats, transformation engines, Redis caching, loading strategies, PostgreSQL partitioning, indexing and Superset dashboards over synthetic e-commerce data. They verify exact result equivalence before timing, record individual measurements and render standalone reports. The dataset and report artifacts can be generated locally on Linux.
